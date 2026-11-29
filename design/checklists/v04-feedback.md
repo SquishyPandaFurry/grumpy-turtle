@@ -6,7 +6,7 @@ v04 — Rocky draws.
 - [x] Naming one animal, or picking its chip, still gets just that animal — passed 2026-11-29
 - [x] The Pond chat feels like a chat among friends: the animals talk to each other, not every reply is a question or a pep talk for him — passed 2026-11-29: "that does seem better"
 - [x] Greetings: at most one chat per visit asks about something he told them; the others open with their own news or the gossip — passed 2026-11-29: "much better"
-- [ ] "Rocky, can you draw me a …?" → Rocky draws it slowly in his bubble with a little 🐢 following the pen — FAILED 2026-11-29: he draws super quick (bugs.md)
+- [ ] "Rocky, can you draw me a …?" → Rocky draws it slowly in his bubble with a little 🐢 following the pen — FAILED 2026-11-29: he draws super quick (bugs.md); fixed same day with a turtle pace, recheck on the live pond
 - [x] 🖍️ button (Rocky's chat or the Pond chat): typed commands (or the Square / Star / Sun / Flower examples) get drawn; a mistake gets a kind hint — passed 2026-11-29: "works great"
 - [ ] After 6+ hours away, 📰 Pond news has Rocky's morning picture at the top, with Colin's and Ferdinand's reactions
 - [ ] (Only if it happens) Out of credit: the page says the animals are fast asleep and to ask a grown-up; the service log says OUT OF CREDIT
