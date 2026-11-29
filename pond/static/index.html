@@ -151,24 +151,42 @@
     t.textContent = "🐢"; t.setAttribute("font-size", size / 9); t.setAttribute("text-anchor", "middle");
     t.setAttribute("dominant-baseline", "central"); svg.append(t);
     into.append(svg);
-    const per = Math.min(140, Math.max(12, 14000 / Math.max(segs.length, 1)));   // whole drawing in ~14s at most
-    let i = 0, start = null;
+    // Turtle pace: each line takes time by its length, with a little pause when Rocky turns.
+    // Whole picture lasts between ~4 s (a simple square still looks drawn) and ~25 s (big pictures speed up).
+    const SPEED = 60, TURN_MS = 450, MIN_MS = 4000, MAX_MS = 25000;   // canvas units per second; pause for a 180° turn
+    const lens = segs.map(([a, b, c, d]) => Math.hypot(c - a, d - b));
+    const turns = segs.map((sg, j) => {
+      if (j === 0) return 0;
+      const [a, b, c, d] = segs[j - 1], [e, f, g, h] = sg;
+      if (Math.hypot(e - c, f - d) > 0.5) return TURN_MS / 2;          // pen lifted and moved: short pause
+      const d1 = Math.atan2(d - b, c - a), d2 = Math.atan2(h - f, g - e);
+      let ang = Math.abs(d2 - d1) % (2 * Math.PI); if (ang > Math.PI) ang = 2 * Math.PI - ang;
+      return TURN_MS * ang / Math.PI;
+    });
+    let durs = lens.map(l => l / SPEED * 1000);
+    const total = durs.reduce((x, y) => x + y, 0) + turns.reduce((x, y) => x + y, 0);
+    const scale = total > MAX_MS ? MAX_MS / total : (total > 0 && total < MIN_MS ? MIN_MS / total : 1);
+    durs = durs.map(v => Math.max(8, v * scale)); const waits = turns.map(v => v * scale);
+    let i = 0, start = null, prevEnd = null;
     const place = (x, y) => { t.setAttribute("x", x); t.setAttribute("y", y); };
     place(0, 0);
     function step(now) {
-      if (i >= segs.length) { setTimeout(() => t.remove(), 1200); return; }
       if (!svg.isConnected) return;
-      const [a, b, c, d, col] = segs[i];
-      let ln = lines.lastChild;
-      if (start === null) {
-        start = now; ln = document.createElementNS(SVG, "line");
-        ln.setAttribute("x1", a); ln.setAttribute("y1", -b); ln.setAttribute("stroke", /^#[0-9a-f]{6}$/i.test(col) ? col : "#2f6f6a");
-        lines.append(ln);
+      while (i < segs.length) {                                       // several short lines can finish in one frame
+        const [a, b, c, d, col] = segs[i];
+        let ln = lines.lastChild;
+        if (start === null) {
+          start = (prevEnd ?? now) + waits[i]; ln = document.createElementNS(SVG, "line");
+          ln.setAttribute("x1", a); ln.setAttribute("y1", -b); ln.setAttribute("stroke", /^#[0-9a-f]{6}$/i.test(col) ? col : "#2f6f6a");
+          lines.append(ln);
+        }
+        const k = Math.max(0, Math.min(1, (now - start) / durs[i]));
+        const x = a + (c - a) * k, y = -b + (-d + b) * k;
+        ln.setAttribute("x2", x); ln.setAttribute("y2", y); place(x, y);
+        if (k < 1) break;
+        prevEnd = start + durs[i]; i++; start = null;
       }
-      const k = Math.min(1, (now - start) / per);
-      const x = a + (c - a) * k, y = -b + (-d + b) * k;
-      ln.setAttribute("x2", x); ln.setAttribute("y2", y); place(x, y);
-      if (k >= 1) { i++; start = null; }
+      if (i >= segs.length) { setTimeout(() => t.remove(), 1200); return; }
       requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
