@@ -1,9 +1,9 @@
 # Bugs
 
 ## Open
-(none: the four v03 bugs are fixed in v04)
+- **Rocky draws his pictures super quick** (v04, found 2026-11-29). Expected: he draws slowly, line by line, like a turtle, with the 🐢 following the pen. Likely cause: `drawPicture()` in `pond/static/index.html` gives each line at most 140 ms, so a square (4 lines) is done in about half a second; only big drawings get near the 14 s cap. Fix idea: a slower pace per unit of line length (turtle speed), a small pause at each turn, and a minimum total time of a few seconds even for simple shapes. — turtle-drawing.md / web-page.md
 
-## Fixed in v04 (2026-11-27, waiting for the live check)
+## Fixed in v04 (2026-11-27; reassuring and same-fact confirmed on the live pond 2026-11-29, lost gossip and out of credit not yet seen)
 - **Animals keep reassuring and checking on him** (v03, found 2026-11-26). In the Pond chat every reply turns back to the child with a question or a pep talk, and they hardly react to each other, so it feels like three carers taking turns. Expected: a friendly chat at the pond; the animals talk among themselves (agree, tease, carry on their own little dramas from pond news) and he joins in. Not every reply ends in a question to him. Greetings mustn't assume worries (Colin's "trouble sleeping again?"). — personas.md / pond-script.md
 - **Everyone latches onto the same fact** (v03, found 2026-11-27). The morning after he mentioned kickboxing and school, every greeting (Pond chat and all three private chats) asked about kickboxing and school. Same pattern as the old bedtime bug. Expected: at most one animal brings up a given thing he said per visit; the others open with their own news, the gossip, or each other. — pond-script.md / personas.md
 - **Failed wake-up gossip is lost** (v03, found 2026-11-27). `check_wake()` writes `last_seen.txt` before `gossip()` runs, so when gossip fails (out of credit at 06:17) the pond counts as visited and never tries again. Expected: only mark the wake-up done once gossip succeeds, or retry it on the next visit. — pond-script.md
