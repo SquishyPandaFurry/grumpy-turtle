@@ -1,0 +1,2 @@
+- Found a shiny button and is keeping it a secret (badly)
+- Thinks Rocky's drawings need more straight lines

@@ -1,0 +1,7 @@
+- Colin found a shiny button by the reeds and says it is NOT for sharing.
+- Ferdinand fell asleep on a lily pad and woke up on the far bank.
+- Rocky: Ahh... the moorhen's eggs have hatched... four tiny fluffballs.
+- Colin: Those ducklings are far too noisy for this early.
+- Rocky drew a picture: A sunny morning 🎨
+- Colin: The rays are all wobbly. Still... not bad.
+- Ferdinand: It's the best sun I've ever seen!

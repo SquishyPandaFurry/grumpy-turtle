@@ -1,0 +1,2 @@
+- Colin said Rocky's last drawing looked like a potato
+- Ferdinand fell asleep on a lily pad and drifted to the far bank
