@@ -22,3 +22,4 @@ v04 — Rocky draws.
 - [ ] Works on the tablet
 
 ## Part C — anything else you noticed
+- 2026-11-29 07:51: after the drawing fix went live, "This all seems good". No new bugs or ideas; remaining items not reported one by one.

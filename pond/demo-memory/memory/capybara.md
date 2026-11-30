@@ -1,0 +1,2 @@
+- Loves strawberries, same as Rocky
+- Is learning to ride his bike without stabilisers

@@ -1,0 +1,3 @@
+- Has a dog called Biscuit
+- Favourite colour is green
+- Likes drawing rockets
