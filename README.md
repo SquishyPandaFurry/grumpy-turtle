@@ -6,6 +6,17 @@ Built for Fly.io's Hacksgiving 2026. Design docs live in `design/` (start with `
 Plain Python standard library, one small web server, plain files. No database, no API keys:
 model calls go through the Sprites connector gateway.
 
+## Meet the pond
+
+Rocky the very old turtle, Ferdinand the chilled capybara and Colin the grumpy hedgehog were made up by my son.
+Each has their own memory, they gossip while he's away, and Rocky draws wobbly turtle-graphics pictures one line at a time.
+(The screenshots use made-up demo memories.)
+
+| | |
+| --- | --- |
+| ![Rocky says hello in the Pond chat](docs/screenshots/pond.png) | ![Colin catches up on the gossip](docs/screenshots/colin.png) |
+| ![Rocky remembers the dog's name](docs/screenshots/rocky-remembers.png) | ![Rocky draws a rocket, slowly](docs/screenshots/rocky-draws.png) |
+
 ## Layout
 ```
 pond/server.py        web server (GET /?key=…, POST /talk, POST /greet, GET /health)
