@@ -16,6 +16,7 @@ Each has their own memory, they gossip while he's away, and Rocky draws wobbly t
 | --- | --- |
 | ![Rocky says hello in the Pond chat](docs/screenshots/pond.png) | ![Colin catches up on the gossip](docs/screenshots/colin.png) |
 | ![Rocky remembers the dog's name](docs/screenshots/rocky-remembers.png) | ![Rocky draws a rocket, slowly](docs/screenshots/rocky-draws.png) |
+| ![Colin moans about the crooked flames](docs/screenshots/colin-moans.png) | ![Ferdinand joins in](docs/screenshots/ferdinand-joins-in.png) |
 
 ## Layout
 ```
